@@ -3,3 +3,5 @@ node_modules/
 
 # Compiled Tailwind CSS output
 src/output.css
+
+server.js
