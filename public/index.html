@@ -3,10 +3,425 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
+    <title>MarketHub | Online Marketplace</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
     <link href="../src/output.css" rel="stylesheet" />
   </head>
-  <body>
-    <h1 class="text-3xl font-bold underline">Hello world!</h1>
+
+  <body class="bg-slate-50 text-slate-900">
+    <header class="border-b border-slate-200 bg-white">
+      <div
+        class="mx-auto flex max-w-7xl flex-wrap items-center gap-4 px-6 py-3"
+      >
+        <a href="/index.html" class="flex items-center gap-2 font-semibold">
+          <span
+            class="flex h-9 w-9 items-center justify-center rounded-full bg-teal-900 text-white"
+            >◉</span
+          >
+          Aperture &amp; Tone
+        </a>
+
+        <a
+          href="/index.html"
+          class="rounded-full bg-teal-50 px-4 py-1.5 text-sm font-medium text-teal-900"
+          >Browse</a
+        >
+
+        <input
+          type="search"
+          placeholder="Search"
+          class="w-full rounded-full border border-slate-300 bg-slate-50 px-4 py-2 text-sm outline-none focus:border-teal-700 md:w-auto md:flex-1"
+        />
+
+        <nav class="ml-auto flex items-center gap-2">
+          <a
+            href="pages/log-in-page/login.html"
+            class="rounded-full border border-slate-300 bg-white px-4 py-1.5 text-sm font-medium hover:bg-slate-50"
+            >Login</a
+          >
+          <a
+            href="pages/register-page/register.html"
+            class="rounded-full bg-teal-900 px-4 py-1.5 text-sm font-medium text-white hover:bg-teal-950"
+            >Register</a
+          >
+        </nav>
+      </div>
+    </header>
+
+    <!-- FILTER BAR -->
+    <div class="border-b border-slate-200 bg-slate-100">
+      <div
+        class="mx-auto flex max-w-7xl flex-wrap items-center gap-3 px-6 py-3"
+      >
+        <div class="flex gap-2 overflow-x-auto">
+          <button
+            class="whitespace-nowrap rounded-full bg-teal-900 px-4 py-1.5 text-sm font-medium text-white"
+          >
+            All Categories
+          </button>
+          <button
+            class="whitespace-nowrap rounded-full border border-slate-300 bg-white px-4 py-1.5 text-sm hover:bg-slate-50"
+          >
+            Electronics
+          </button>
+          <button
+            class="whitespace-nowrap rounded-full border border-slate-300 bg-white px-4 py-1.5 text-sm hover:bg-slate-50"
+          >
+            Fashion
+          </button>
+          <button
+            class="whitespace-nowrap rounded-full border border-slate-300 bg-white px-4 py-1.5 text-sm hover:bg-slate-50"
+          >
+            Home
+          </button>
+          <button
+            class="whitespace-nowrap rounded-full border border-slate-300 bg-white px-4 py-1.5 text-sm hover:bg-slate-50"
+          >
+            Accessories
+          </button>
+        </div>
+
+        <div class="ml-auto flex items-center gap-3 text-sm text-slate-600">
+          <span>8 approved products</span>
+          <label for="sort" class="font-bold">Sort by</label>
+          <select
+            id="sort"
+            autocomplete="off"
+            class="rounded-full border border-slate-300 bg-white px-4 py-1.5 text-sm font-medium text-slate-700"
+          >
+            <option>Featured</option>
+            <option>Price: low to high</option>
+            <option>Price: high to low</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRODUCTS -->
+    <main class="mx-auto max-w-7xl px-6 py-10">
+      <h1 class="text-4xl font-bold">Approved Marketplace</h1>
+      <p class="mt-1 text-slate-600">
+        Curated, moderator-verified gear ready for immediate checkout.
+      </p>
+
+      <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <!-- Card 1 -->
+        <article
+          class="flex flex-col overflow-hidden rounded-2xl border border-slate-300 bg-white"
+        >
+          <div class="relative h-48 bg-slate-50">
+            <span
+              class="absolute left-3 top-3 rounded-full border border-slate-300 bg-white px-2.5 py-0.5 text-xs"
+              >Electronics</span
+            >
+          </div>
+          <div class="p-4">
+            <h3 class="h-12 overflow-hidden font-semibold leading-snug">
+              Olympus OM-1n 35mm SLR + 50mm f/1.4
+            </h3>
+            <div class="mt-2 flex items-center justify-between">
+              <span class="text-lg font-semibold text-teal-900">$340.00</span>
+              <span
+                class="rounded-full bg-orange-100 px-2 py-0.5 text-xs text-orange-700"
+                >3 in stock</span
+              >
+            </div>
+          </div>
+          <div
+            class="mt-auto flex gap-2 border-t border-slate-200 bg-slate-100 p-3"
+          >
+            <a
+              href="/pages/product.html"
+              class="flex-1 rounded-full border border-slate-300 bg-white py-2 text-center text-sm font-medium hover:bg-slate-50"
+              >View Details</a
+            >
+            <a
+              href="/pages/login.html"
+              class="flex-1 rounded-full bg-teal-900 py-2 text-center text-sm font-medium text-white hover:bg-teal-950"
+              >Buy Now</a
+            >
+          </div>
+        </article>
+
+        <!-- Card 2 -->
+        <article
+          class="flex flex-col overflow-hidden rounded-2xl border border-slate-300 bg-white"
+        >
+          <div class="relative h-48 bg-slate-50">
+            <span
+              class="absolute left-3 top-3 rounded-full border border-slate-300 bg-white px-2.5 py-0.5 text-xs"
+              >Electronics</span
+            >
+          </div>
+          <div class="p-4">
+            <h3 class="h-12 overflow-hidden font-semibold leading-snug">
+              Sennheiser HD 650 Reference Headphones
+            </h3>
+            <div class="mt-2 flex items-center justify-between">
+              <span class="text-lg font-semibold text-teal-900">$285.00</span>
+              <span
+                class="rounded-full bg-green-100 px-2 py-0.5 text-xs text-green-700"
+                >6 in stock</span
+              >
+            </div>
+          </div>
+          <div
+            class="mt-auto flex gap-2 border-t border-slate-200 bg-slate-100 p-3"
+          >
+            <a
+              href="/pages/product.html"
+              class="flex-1 rounded-full border border-slate-300 bg-white py-2 text-center text-sm font-medium hover:bg-slate-50"
+              >View Details</a
+            >
+            <a
+              href="/pages/login.html"
+              class="flex-1 rounded-full bg-teal-900 py-2 text-center text-sm font-medium text-white hover:bg-teal-950"
+              >Buy Now</a
+            >
+          </div>
+        </article>
+
+        <!-- Card 3 -->
+        <article
+          class="flex flex-col overflow-hidden rounded-2xl border border-slate-300 bg-white"
+        >
+          <div class="relative h-48 bg-slate-50">
+            <span
+              class="absolute left-3 top-3 rounded-full border border-slate-300 bg-white px-2.5 py-0.5 text-xs"
+              >Fashion</span
+            >
+          </div>
+          <div class="p-4">
+            <h3 class="h-12 overflow-hidden font-semibold leading-snug">
+              Waxed Canvas Chore Jacket
+            </h3>
+            <div class="mt-2 flex items-center justify-between">
+              <span class="text-lg font-semibold text-teal-900">$165.00</span>
+              <span
+                class="rounded-full bg-green-100 px-2 py-0.5 text-xs text-green-700"
+                >5 in stock</span
+              >
+            </div>
+          </div>
+          <div
+            class="mt-auto flex gap-2 border-t border-slate-200 bg-slate-100 p-3"
+          >
+            <a
+              href="/pages/product.html"
+              class="flex-1 rounded-full border border-slate-300 bg-white py-2 text-center text-sm font-medium hover:bg-slate-50"
+              >View Details</a
+            >
+            <a
+              href="/pages/login.html"
+              class="flex-1 rounded-full bg-teal-900 py-2 text-center text-sm font-medium text-white hover:bg-teal-950"
+              >Buy Now</a
+            >
+          </div>
+        </article>
+
+        <!-- Card 4 -->
+        <article
+          class="flex flex-col overflow-hidden rounded-2xl border border-slate-300 bg-white"
+        >
+          <div class="relative h-48 bg-slate-50">
+            <span
+              class="absolute left-3 top-3 rounded-full border border-slate-300 bg-white px-2.5 py-0.5 text-xs"
+              >Home</span
+            >
+          </div>
+          <div class="p-4">
+            <h3 class="h-12 overflow-hidden font-semibold leading-snug">
+              Mid-Century Brass Architect Desk Lamp
+            </h3>
+            <div class="mt-2 flex items-center justify-between">
+              <span class="text-lg font-semibold text-teal-900">$210.00</span>
+              <span
+                class="rounded-full bg-green-100 px-2 py-0.5 text-xs text-green-700"
+                >4 in stock</span
+              >
+            </div>
+          </div>
+          <div
+            class="mt-auto flex gap-2 border-t border-slate-200 bg-slate-100 p-3"
+          >
+            <a
+              href="/pages/product.html"
+              class="flex-1 rounded-full border border-slate-300 bg-white py-2 text-center text-sm font-medium hover:bg-slate-50"
+              >View Details</a
+            >
+            <a
+              href="/pages/login.html"
+              class="flex-1 rounded-full bg-teal-900 py-2 text-center text-sm font-medium text-white hover:bg-teal-950"
+              >Buy Now</a
+            >
+          </div>
+        </article>
+
+        <!-- Card 5 -->
+        <article
+          class="flex flex-col overflow-hidden rounded-2xl border border-slate-300 bg-white"
+        >
+          <div class="relative h-48 bg-slate-50">
+            <span
+              class="absolute left-3 top-3 rounded-full border border-slate-300 bg-white px-2.5 py-0.5 text-xs"
+              >Accessories</span
+            >
+          </div>
+          <div class="p-4">
+            <h3 class="h-12 overflow-hidden font-semibold leading-snug">
+              Mechanical Field Watch (Leather Strap)
+            </h3>
+            <div class="mt-2 flex items-center justify-between">
+              <span class="text-lg font-semibold text-teal-900">$245.00</span>
+              <span
+                class="rounded-full bg-orange-100 px-2 py-0.5 text-xs text-orange-700"
+                >2 in stock</span
+              >
+            </div>
+          </div>
+          <div
+            class="mt-auto flex gap-2 border-t border-slate-200 bg-slate-100 p-3"
+          >
+            <a
+              href="/pages/product.html"
+              class="flex-1 rounded-full border border-slate-300 bg-white py-2 text-center text-sm font-medium hover:bg-slate-50"
+              >View Details</a
+            >
+            <a
+              href="/pages/login.html"
+              class="flex-1 rounded-full bg-teal-900 py-2 text-center text-sm font-medium text-white hover:bg-teal-950"
+              >Buy Now</a
+            >
+          </div>
+        </article>
+
+        <!-- Card 6 -->
+        <article
+          class="flex flex-col overflow-hidden rounded-2xl border border-slate-300 bg-white"
+        >
+          <div class="relative h-48 bg-slate-50">
+            <span
+              class="absolute left-3 top-3 rounded-full border border-slate-300 bg-white px-2.5 py-0.5 text-xs"
+              >Electronics</span
+            >
+          </div>
+          <div class="p-4">
+            <h3 class="h-12 overflow-hidden font-semibold leading-snug">
+              Technics SL-1200MK2 Direct-Drive Turntable
+            </h3>
+            <div class="mt-2 flex items-center justify-between">
+              <span class="text-lg font-semibold text-teal-900">$690.00</span>
+              <span
+                class="rounded-full bg-orange-100 px-2 py-0.5 text-xs text-orange-700"
+                >2 in stock</span
+              >
+            </div>
+          </div>
+          <div
+            class="mt-auto flex gap-2 border-t border-slate-200 bg-slate-100 p-3"
+          >
+            <a
+              href="/pages/product.html"
+              class="flex-1 rounded-full border border-slate-300 bg-white py-2 text-center text-sm font-medium hover:bg-slate-50"
+              >View Details</a
+            >
+            <a
+              href="/pages/login.html"
+              class="flex-1 rounded-full bg-teal-900 py-2 text-center text-sm font-medium text-white hover:bg-teal-950"
+              >Buy Now</a
+            >
+          </div>
+        </article>
+
+        <!-- Card 7 -->
+        <article
+          class="flex flex-col overflow-hidden rounded-2xl border border-slate-300 bg-white"
+        >
+          <div class="relative h-48 bg-slate-50">
+            <span
+              class="absolute left-3 top-3 rounded-full border border-slate-300 bg-white px-2.5 py-0.5 text-xs"
+              >Home</span
+            >
+          </div>
+          <div class="p-4">
+            <h3 class="h-12 overflow-hidden font-semibold leading-snug">
+              Walnut Monitor Speaker
+            </h3>
+            <div class="mt-2 flex items-center justify-between">
+              <span class="text-lg font-semibold text-teal-900">$395.00</span>
+              <span
+                class="rounded-full bg-green-100 px-2 py-0.5 text-xs text-green-700"
+                >7 in stock</span
+              >
+            </div>
+          </div>
+          <div
+            class="mt-auto flex gap-2 border-t border-slate-200 bg-slate-100 p-3"
+          >
+            <a
+              href="/pages/product.html"
+              class="flex-1 rounded-full border border-slate-300 bg-white py-2 text-center text-sm font-medium hover:bg-slate-50"
+              >View Details</a
+            >
+            <a
+              href="/pages/login.html"
+              class="flex-1 rounded-full bg-teal-900 py-2 text-center text-sm font-medium text-white hover:bg-teal-950"
+              >Buy Now</a
+            >
+          </div>
+        </article>
+
+        <!-- Card 8 -->
+        <article
+          class="flex flex-col overflow-hidden rounded-2xl border border-slate-300 bg-white"
+        >
+          <div class="relative h-48 bg-slate-50">
+            <span
+              class="absolute left-3 top-3 rounded-full border border-slate-300 bg-white px-2.5 py-0.5 text-xs"
+              >Electronics</span
+            >
+          </div>
+          <div class="p-4">
+            <h3 class="h-12 overflow-hidden font-semibold leading-snug">
+              Roland Space Echo RE-201 Tape Delay
+            </h3>
+            <div class="mt-2 flex items-center justify-between">
+              <span class="text-lg font-semibold text-teal-900">$1,240.00</span>
+              <span
+                class="rounded-full bg-orange-100 px-2 py-0.5 text-xs text-orange-700"
+                >1 left</span
+              >
+            </div>
+          </div>
+          <div
+            class="mt-auto flex gap-2 border-t border-slate-200 bg-slate-100 p-3"
+          >
+            <a
+              href="/pages/product.html"
+              class="flex-1 rounded-full border border-slate-300 bg-white py-2 text-center text-sm font-medium hover:bg-slate-50"
+              >View Details</a
+            >
+            <a
+              href="/pages/login.html"
+              class="flex-1 rounded-full bg-teal-900 py-2 text-center text-sm font-medium text-white hover:bg-teal-950"
+              >Buy Now</a
+            >
+          </div>
+        </article>
+      </div>
+    </main>
+
+    <footer class="mt-6 border-t border-slate-200 bg-white">
+      <div
+        class="mx-auto flex max-w-7xl justify-between px-6 py-4 text-sm text-slate-600"
+      >
+        <span>Aperture &amp; Tone &bull; Online Marketplace</span>
+        <span>About &middot; Help &middot; Terms &middot; Privacy</span>
+      </div>
+    </footer>
   </body>
 </html>
