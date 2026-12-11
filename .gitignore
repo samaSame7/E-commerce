@@ -5,3 +5,5 @@ node_modules/
 src/output.css
 
 server.js
+db.json
+README.md
