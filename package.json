@@ -4,7 +4,8 @@
   },
   "scripts": {
     "build-css": "tailwindcss -i ./src/input.css -o ./src/output.css --watch",
-    "start": "node server.js"
+    "start-json": "node server.js",
+    "start": "json-server-auth db.json --port 3000"
   },
   "name": "e-commerce_project",
   "version": "1.0.0",

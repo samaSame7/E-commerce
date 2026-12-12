@@ -82,7 +82,10 @@ loginForm.addEventListener("submit", async function (event) {
   loginButton.textContent = "Loading...";
 
   try {
-    const email = document.querySelector("#login-email").value.trim();
+    const email = document
+      .querySelector("#login-email")
+      .value.trim()
+      .toLowerCase();
     const password = document.querySelector("#login-password").value;
 
     const response = await fetch(API_URL + "/login", {
@@ -98,15 +101,16 @@ loginForm.addEventListener("submit", async function (event) {
 
     const data = await response.json();
 
-    if (response.status === 403) {
-      showError(data.message || "Wrong email or password.");
-      return;
-    }
-
     if (!response.ok) {
       showError("Wrong email or password.");
       return;
     }
+
+    if (data.user.isActive === false) {
+      showError("Your account has been banned.");
+      return;
+    }
+
     saveLogin(data);
   } catch (error) {
     showError("Cannot signin.");
@@ -121,9 +125,14 @@ registerForm.addEventListener("submit", async function (event) {
   hideError();
 
   const name = document.querySelector("#reg-name").value.trim();
-  const email = document.querySelector("#reg-email").value.trim();
+  const email = document.querySelector("#reg-email").value.trim().toLowerCase();
   const password = document.querySelector("#reg-password").value;
   const confirmPassword = document.querySelector("#reg-confirm").value;
+
+  if (password.length < 6) {
+    showError("Password must be at least 6 characters.");
+    return;
+  }
 
   if (password !== confirmPassword) {
     showError("The two passwords do not match.");
@@ -144,6 +153,9 @@ registerForm.addEventListener("submit", async function (event) {
         name: name,
         email: email,
         password: password,
+        role: "user",
+        isActive: true,
+        createdAt: new Date().toISOString(),
       }),
     });
 
