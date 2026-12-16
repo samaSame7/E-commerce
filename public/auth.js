@@ -5,7 +5,7 @@
     home: new URL("index.html", BASE).href,
     login: new URL("pages/log-in-page/login.html", BASE).href,
     register: new URL("pages/log-in-page/login.html?tab=register", BASE).href,
-    admin: new URL("pages/admin-page/admin.html", BASE).href,
+    admin: new URL("pages/dashboard-page/dashboard.html", BASE).href,
     store: new URL("pages/my-store-page/my-store.html", BASE).href,
   };
 
@@ -134,7 +134,7 @@
       Browse
     </a>
 
-    <a href="${URLS.admin}" class="${path.includes("/admin-page/") ? LINK_ACTIVE : LINK}">
+    <a href="${URLS.admin}" class="${path.includes("/dashboard-page/") ? LINK_ACTIVE : LINK}">
       Dashboard
     </a>
   `;

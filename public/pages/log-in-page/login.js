@@ -67,7 +67,7 @@ function saveLogin(data) {
   localStorage.setItem("user", JSON.stringify(data.user));
 
   if (data.user.role === "admin") {
-    window.location.href = "../admin-page/admin.html";
+    window.location.href = "../dashboard-page/dashboard.html";
   } else {
     window.location.href = "../../index.html";
   }
