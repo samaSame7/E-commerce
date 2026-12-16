@@ -86,23 +86,30 @@ async function loadProduct() {
   }
 }
 
-function showImage(container, imageUrl, altText) {
+function showImage(container, imageUrl, altText, isThumbnail = false) {
   container.innerHTML = "";
 
   if (!imageUrl) {
     container.innerHTML =
-      '<div class="flex h-full items-center justify-center text-sm text-slate-500">No image</div>';
+      '<div class="flex h-full w-full items-center justify-center text-sm text-slate-500">No image</div>';
     return;
   }
+
+  container.classList.add("flex", "items-center", "justify-center");
+  container.classList.toggle("p-4", !isThumbnail);
+  container.classList.toggle("p-1.5", isThumbnail);
 
   const image = document.createElement("img");
   image.src = imageUrl;
   image.alt = altText;
-  image.className = "h-full w-full object-cover";
+  image.className = isThumbnail
+    ? "max-h-full max-w-full rounded object-contain"
+    : "max-h-full max-w-full rounded-lg object-contain";
 
   image.addEventListener("error", function () {
+    container.classList.remove("p-4", "p-1.5");
     container.innerHTML =
-      '<div class="flex h-full items-center justify-center text-sm text-slate-500">Image not available</div>';
+      '<div class="flex h-full w-full items-center justify-center text-sm text-slate-500">Image not available</div>';
   });
 
   container.appendChild(image);
@@ -155,7 +162,7 @@ function showProduct() {
   dialogImage.innerHTML = "";
 
   if (product.image) {
-    showImage(dialogImage, product.image, product.title);
+    showImage(dialogImage, product.image, product.title, true);
   }
 
   document.querySelector("#dialog-title").textContent = product.title;
