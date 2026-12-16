@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Orders | Aperture &amp; Tone</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <link href="../../../src/output.css" rel="stylesheet" />
+  </head>
+
+  <body
+    data-access="user"
+    class="flex min-h-screen flex-col bg-slate-50 text-slate-900"
+  >
+    <header class="border-b border-slate-300 bg-white">
+      <div
+        class="mx-auto flex max-w-7xl flex-wrap items-center gap-3 px-6 py-3"
+      >
+        <a
+          href="../../index.html"
+          class="flex items-center gap-2 font-semibold"
+        >
+          <span
+            class="flex h-9 w-9 items-center justify-center rounded-full bg-teal-900 text-white"
+            >◉</span
+          >
+          Aperture &amp; Tone
+        </a>
+        <nav id="nav" class="ml-auto flex items-center gap-2"></nav>
+      </div>
+    </header>
+
+    <main class="mx-auto w-full max-w-7xl flex-1 px-6 py-10">
+      <div class="flex flex-wrap items-start justify-between gap-4">
+        <div>
+          <h1 class="text-4xl font-bold">My Orders</h1>
+          <p class="mt-1 text-slate-600">Everything you've purchased.</p>
+        </div>
+        <a
+          href="../my-store-page/my-store.html"
+          class="rounded-full border border-slate-300 bg-white px-4 py-2 text-xs font-semibold hover:bg-slate-50"
+        >
+          My Store
+        </a>
+      </div>
+      <div
+        id="message"
+        class="mt-10 rounded-2xl border border-slate-300 bg-white p-10 text-center"
+      >
+        <p id="message-text" class="text-slate-600">Loading your orders...</p>
+        <a
+          id="message-link"
+          href="../log-in-page/login.html"
+          style="display: none"
+          class="mt-4 inline-block rounded-full bg-teal-900 px-5 py-2 text-sm font-semibold text-white hover:bg-teal-950"
+        >
+          Login
+        </a>
+      </div>
+
+      <div id="orders-area" style="display: none">
+        <section class="mt-8 grid max-w-xl grid-cols-2 gap-4">
+          <div class="rounded-2xl border border-slate-300 bg-white p-5">
+            <p class="text-xs font-semibold text-slate-600">Total orders</p>
+            <p id="total-orders" class="mt-2 text-3xl font-semibold">0</p>
+          </div>
+          <div class="rounded-2xl border border-slate-300 bg-white p-5">
+            <p class="text-xs font-semibold text-slate-600">Total spent</p>
+            <p
+              id="total-spent"
+              class="mt-2 text-3xl font-semibold text-teal-900"
+            >
+              $0.00
+            </p>
+          </div>
+        </section>
+
+        <div id="table-area">
+          <div class="relative mt-8 w-full max-w-sm">
+            <input
+              id="order-search"
+              type="search"
+              placeholder="Search by order ID or product..."
+              class="w-full rounded-full border border-slate-300 bg-white py-2.5 px-4 text-sm outline-none focus:border-teal-700 focus:ring-2 focus:ring-teal-100"
+            />
+          </div>
+          <div
+            class="mt-4 overflow-x-auto rounded-2xl border border-slate-300 bg-white"
+          >
+            <table class="w-full min-w-[760px] text-left text-sm">
+              <thead class="bg-slate-100 text-xs font-semibold text-slate-700">
+                <tr>
+                  <th class="px-5 py-3">Order ID</th>
+                  <th class="px-5 py-3">Product</th>
+                  <th class="px-5 py-3 text-right">Quantity</th>
+                  <th class="px-5 py-3 text-right">Unit price</th>
+                  <th class="px-5 py-3 text-right">Total amount</th>
+                  <th class="px-5 py-3 text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody id="orders-body" class="divide-y divide-slate-200"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div
+          id="empty-state"
+          style="display: none"
+          class="mt-8 rounded-2xl border border-slate-300 bg-white p-10 text-center"
+        >
+          <p class="text-lg font-semibold">You haven't ordered anything yet</p>
+          <p class="mt-1 text-sm text-slate-600">
+            When you buy a product, it will show up here.
+          </p>
+          <a
+            href="../../index.html"
+            class="mt-5 inline-block rounded-full bg-teal-900 px-5 py-2.5 text-sm font-semibold text-white hover:bg-teal-950"
+          >
+            Browse products
+          </a>
+        </div>
+      </div>
+    </main>
+
+    <footer
+      class="border-t border-slate-300 bg-white py-6 text-center text-xs text-slate-600"
+    >
+      Aperture &amp; Tone &middot; Curated Analog &amp; Studio Marketplace
+    </footer>
+
+    <script src="../../auth.js"></script>
+    <script src="my-orders.js"></script>
+  </body>
+</html>

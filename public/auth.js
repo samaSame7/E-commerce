@@ -7,6 +7,7 @@
     register: new URL("pages/log-in-page/login.html?tab=register", BASE).href,
     admin: new URL("pages/dashboard-page/dashboard.html", BASE).href,
     store: new URL("pages/my-store-page/my-store.html", BASE).href,
+    myOrders: new URL("pages/my-orders-page/my-orders.html", BASE).href,
   };
 
   function isExpired(token) {
@@ -130,28 +131,33 @@
 
     if (isAdmin) {
       mainLink = `
-    <a href="${URLS.home}" class="${path === new URL(URLS.home).pathname ? LINK_ACTIVE : LINK}">
-      Browse
-    </a>
+        <a href="${URLS.home}" class="${path === new URL(URLS.home).pathname ? LINK_ACTIVE : LINK}">
+          Browse
+        </a>
 
-    <a href="${URLS.admin}" class="${path.includes("/dashboard-page/") ? LINK_ACTIVE : LINK}">
-      Dashboard
-    </a>
-  `;
+        <a href="${URLS.admin}" class="${path.includes("/dashboard-page/") ? LINK_ACTIVE : LINK}">
+          Dashboard
+        </a>
+      `;
     } else {
       mainLink = `
-    <a href="${URLS.home}" class="${path === "/" || path.endsWith("/index.html") ? LINK_ACTIVE : LINK}">
-      Browse
-    </a>
+        <a href="${URLS.home}" class="${path === new URL(URLS.home).pathname ? LINK_ACTIVE : LINK}">
+          Browse
+        </a>
 
-    <a href="${URLS.store}" class="${path.includes("/my-store-page/") || path.includes("/my-orders-page/") ? LINK_ACTIVE : LINK}">
-      My Store &amp; Orders
-    </a>
-  `;
+        <a href="${URLS.store}" class="${path.includes("/my-store-page/") ? LINK_ACTIVE : LINK}">
+          My Store
+        </a>
+
+        <a href="${URLS.myOrders}" class="${path.includes("/my-orders-page/") ? LINK_ACTIVE : LINK}">
+          My Orders
+        </a>
+      `;
     }
 
     nav.innerHTML = `
       ${mainLink}
+
       <div class="ml-1 flex items-center gap-2 border-l border-slate-300 pl-3">
         <span class="flex h-8 w-8 items-center justify-center rounded-full bg-teal-900 text-xs font-semibold text-white">
           ${initials}
