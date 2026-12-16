@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard | Aperture &amp; Tone</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <link href="../../../src/output.css" rel="stylesheet" />
+  </head>
+  <body
+    data-access="admin"
+    class="flex min-h-screen flex-col bg-slate-50 text-slate-900"
+  >
+    <header class="border-b border-slate-300 bg-white">
+      <div class="mx-auto flex max-w-7xl items-center gap-3 px-6 py-3">
+        <a href="dashboard.html" class="flex items-center gap-2 font-semibold">
+          <span
+            class="flex h-9 w-9 items-center justify-center rounded-full bg-teal-900 text-white"
+            >◉</span
+          >
+          Aperture &amp; Tone
+        </a>
+        <nav id="nav" class="ml-auto flex items-center gap-2"></nav>
+      </div>
+    </header>
+
+    <main class="mx-auto w-full max-w-7xl flex-1 px-6 py-10">
+      <h1 class="text-4xl font-bold">Admin Dashboard</h1>
+      <p class="mt-1 text-slate-600">Moderate users, products and orders.</p>
+
+      <section class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="rounded-2xl border border-slate-300 bg-white p-5">
+          <p class="text-xs font-semibold text-slate-600">Pending approvals</p>
+          <p
+            id="stat-pending"
+            class="mt-2 text-3xl font-semibold text-orange-800"
+          >
+            0
+          </p>
+        </div>
+
+        <div class="rounded-2xl border border-slate-300 bg-white p-5">
+          <p class="text-xs font-semibold text-slate-600">Approved listings</p>
+          <p
+            id="stat-approved"
+            class="mt-2 text-3xl font-semibold text-teal-900"
+          >
+            0
+          </p>
+        </div>
+
+        <div class="rounded-2xl border border-slate-300 bg-white p-5">
+          <p class="text-xs font-semibold text-slate-600">Registered users</p>
+          <p id="stat-users" class="mt-2 text-3xl font-semibold">0</p>
+        </div>
+
+        <div class="rounded-2xl border border-slate-300 bg-white p-5">
+          <p class="text-xs font-semibold text-slate-600">Platform orders</p>
+          <p id="stat-orders" class="mt-2 text-3xl font-semibold">0</p>
+        </div>
+      </section>
+
+      <div class="mt-8 flex flex-wrap items-center">
+        <input
+          type="radio"
+          name="admin-tab"
+          id="tab-products"
+          class="peer/products sr-only"
+          checked
+        />
+        <input
+          type="radio"
+          name="admin-tab"
+          id="tab-users"
+          class="peer/users sr-only"
+        />
+        <input
+          type="radio"
+          name="admin-tab"
+          id="tab-orders"
+          class="peer/orders sr-only"
+        />
+
+        <label
+          for="tab-products"
+          class="cursor-pointer rounded-l-full border border-slate-300 bg-slate-100 px-5 py-2 text-xs font-semibold text-slate-600 transition hover:text-slate-900 peer-checked/products:bg-teal-900 peer-checked/products:text-white"
+        >
+          Product Moderation
+        </label>
+        <label
+          for="tab-users"
+          class="-ml-px cursor-pointer border border-slate-300 bg-slate-100 px-5 py-2 text-xs font-semibold text-slate-600 transition hover:text-slate-900 peer-checked/users:bg-teal-900 peer-checked/users:text-white"
+        >
+          User Management
+        </label>
+        <label
+          for="tab-orders"
+          class="-ml-px cursor-pointer rounded-r-full border border-slate-300 bg-slate-100 px-5 py-2 text-xs font-semibold text-slate-600 transition hover:text-slate-900 peer-checked/orders:bg-teal-900 peer-checked/orders:text-white"
+        >
+          Orders Overview
+        </label>
+
+        <section class="mt-4 hidden w-full peer-checked/products:block">
+          <div class="flex justify-end">
+            <div class="relative w-full max-w-sm">
+              <i
+                class="fa-brands fa-sistrix absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500"
+              ></i>
+              <input
+                type="search"
+                placeholder="Search products, ID, or seller..."
+                class="w-full rounded-full border border-slate-300 bg-white py-2.5 pl-10 pr-4 text-sm outline-none focus:border-teal-700 focus:ring-2 focus:ring-teal-100"
+              />
+            </div>
+          </div>
+
+          <div
+            class="mt-4 overflow-x-auto rounded-2xl border border-slate-300 bg-white"
+          >
+            <table class="w-full min-w-[860px] text-left text-sm">
+              <thead class="bg-slate-100 text-xs font-semibold text-slate-700">
+                <tr>
+                  <th class="px-5 py-3">ID</th>
+                  <th class="px-5 py-3">Product</th>
+                  <th class="px-5 py-3">Seller</th>
+                  <th class="px-5 py-3 text-right">Price</th>
+                  <th class="px-5 py-3 text-right">Stock</th>
+                  <th class="px-5 py-3">Status</th>
+                  <th class="px-5 py-3 text-right">Actions</th>
+                </tr>
+              </thead>
+
+              <tbody id="products-body" class="divide-y divide-slate-200">
+                <tr>
+                  <td colspan="7" class="px-5 py-4 text-center text-slate-500">
+                    Loading products...
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ============ USER MANAGEMENT ============ -->
+        <section class="mt-4 hidden w-full peer-checked/users:block">
+          <div class="flex justify-end">
+            <div class="relative w-full max-w-sm">
+              <i
+                class="fa-brands fa-sistrix absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500"
+              ></i>
+              <input
+                type="search"
+                placeholder="Search users, ID, or email..."
+                class="w-full rounded-full border border-slate-300 bg-white py-2.5 pl-10 pr-4 text-sm outline-none focus:border-teal-700 focus:ring-2 focus:ring-teal-100"
+              />
+            </div>
+          </div>
+
+          <div
+            class="mt-4 overflow-x-auto rounded-2xl border border-slate-300 bg-white"
+          >
+            <table class="w-full min-w-[720px] text-left text-sm">
+              <thead class="bg-slate-100 text-xs font-semibold text-slate-700">
+                <tr>
+                  <th class="px-5 py-3">ID</th>
+                  <th class="px-5 py-3">Name</th>
+                  <th class="px-5 py-3">Email</th>
+                  <th class="px-5 py-3">Role</th>
+                  <th class="px-5 py-3">Status</th>
+                  <th class="px-5 py-3 text-right">Action</th>
+                </tr>
+              </thead>
+
+              <tbody id="users-body" class="divide-y divide-slate-200">
+                <tr>
+                  <td colspan="6" class="px-5 py-4 text-center text-slate-500">
+                    Loading users...
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ============ ORDERS OVERVIEW ============ -->
+        <section class="mt-4 hidden w-full peer-checked/orders:block">
+          <div class="flex justify-end">
+            <div class="relative w-full max-w-sm">
+              <i
+                class="fa-brands fa-sistrix absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500"
+              ></i>
+              <input
+                type="search"
+                placeholder="Search order ID, product, or buyer..."
+                class="w-full rounded-full border border-slate-300 bg-white py-2.5 pl-10 pr-4 text-sm outline-none focus:border-teal-700 focus:ring-2 focus:ring-teal-100"
+              />
+            </div>
+          </div>
+
+          <div
+            class="mt-4 overflow-x-auto rounded-2xl border border-slate-300 bg-white"
+          >
+            <table class="w-full min-w-[720px] text-left text-sm">
+              <thead class="bg-slate-100 text-xs font-semibold text-slate-700">
+                <tr>
+                  <th class="px-5 py-3">Order ID</th>
+                  <th class="px-5 py-3">Product</th>
+                  <th class="px-5 py-3">Buyer</th>
+                  <th class="px-5 py-3 text-right">Quantity</th>
+                  <th class="px-5 py-3 text-right">Total amount</th>
+                </tr>
+              </thead>
+
+              <tbody id="orders-body" class="divide-y divide-slate-200">
+                <tr>
+                  <td colspan="5" class="px-5 py-4 text-center text-slate-500">
+                    Loading orders...
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer
+      class="border-t border-slate-300 bg-white py-6 text-center text-xs text-slate-600"
+    >
+      Aperture &amp; Tone &middot; Curated Analog &amp; Studio Marketplace
+    </footer>
+
+    <script src="../../auth.js"></script>
+    <script src="dashboard.js"></script>
+  </body>
+</html>
