@@ -10,18 +10,6 @@
     myOrders: new URL("pages/my-orders-page/my-orders.html", BASE).href,
   };
 
-  function isExpired(token) {
-    try {
-      const payload = JSON.parse(
-        atob(token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/")),
-      );
-
-      return payload.exp * 1000 < Date.now();
-    } catch {
-      return true;
-    }
-  }
-
   function getLogin() {
     const token = localStorage.getItem("token");
     let user = null;
@@ -32,7 +20,7 @@
       user = null;
     }
 
-    if (!token || !user || isExpired(token)) {
+    if (!token || !user) {
       localStorage.removeItem("token");
       localStorage.removeItem("user");
 
@@ -80,15 +68,6 @@
     window.location.href = target;
   }
 
-  function escapeHTML(text) {
-    return String(text)
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;")
-      .replace(/'/g, "&#39;");
-  }
-
   const LINK =
     "rounded-full px-4 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-100";
 
@@ -124,8 +103,8 @@
     const isAdmin = user.role === "admin";
     const path = window.location.pathname;
 
-    const initials = escapeHTML(getInitials(user.name));
-    const name = escapeHTML(user.name);
+    const initials = getInitials(user.name);
+    const name = user.name;
 
     let mainLink = "";
 
@@ -162,15 +141,7 @@
         <span class="flex h-8 w-8 items-center justify-center rounded-full bg-teal-900 text-xs font-semibold text-white">
           ${initials}
         </span>
-
-        <div class="hidden leading-tight sm:block">
-          <p class="text-sm font-semibold">${name}</p>
-          <p class="text-xs text-slate-500">
-            ${isAdmin ? "Admin" : "Seller &middot; Buyer"}
-          </p>
-        </div>
       </div>
-
       <button type="button" id="logout-btn" class="${BUTTON} ml-1">
         Logout
       </button>
@@ -179,19 +150,11 @@
 
   function buildNavbar() {
     const nav = document.querySelector("#nav");
-
-    if (!nav) return;
-
-    if (login.user) {
-      showUserNavbar(nav);
-    } else {
-      showGuestNavbar(nav);
-    }
+    if (login.user) showUserNavbar(nav);
+    else showGuestNavbar(nav);
 
     nav.addEventListener("click", function (event) {
-      if (event.target.closest("#logout-btn")) {
-        logout();
-      }
+      if (event.target.id === "logout-btn") logout();
     });
   }
 

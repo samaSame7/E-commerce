@@ -54,11 +54,8 @@ document.querySelector("#tab-register").addEventListener("click", function () {
 document.querySelectorAll("[data-toggle]").forEach(function (button) {
   button.addEventListener("click", function () {
     const passwordInput = document.getElementById(button.dataset.toggle);
-    if (passwordInput.type === "password") {
-      passwordInput.type = "text";
-    } else {
-      passwordInput.type = "password";
-    }
+    if (passwordInput.type === "password") passwordInput.type = "text";
+    else passwordInput.type = "password";
   });
 });
 
@@ -66,11 +63,9 @@ function saveLogin(data) {
   localStorage.setItem("token", data.accessToken);
   localStorage.setItem("user", JSON.stringify(data.user));
 
-  if (data.user.role === "admin") {
+  if (data.user.role === "admin")
     window.location.href = "../dashboard-page/dashboard.html";
-  } else {
-    window.location.href = "../../index.html";
-  }
+  else window.location.href = "../../index.html";
 }
 
 loginForm.addEventListener("submit", async function (event) {
@@ -82,10 +77,7 @@ loginForm.addEventListener("submit", async function (event) {
   loginButton.textContent = "Loading...";
 
   try {
-    const email = document
-      .querySelector("#login-email")
-      .value.trim()
-      .toLowerCase();
+    const email = document.querySelector("#login-email").value.trim();
     const password = document.querySelector("#login-password").value;
 
     const response = await fetch(API_URL + "/login", {
@@ -125,12 +117,17 @@ registerForm.addEventListener("submit", async function (event) {
   hideError();
 
   const name = document.querySelector("#reg-name").value.trim();
-  const email = document.querySelector("#reg-email").value.trim().toLowerCase();
+  const email = document.querySelector("#reg-email").value.trim();
   const password = document.querySelector("#reg-password").value;
   const confirmPassword = document.querySelector("#reg-confirm").value;
 
-  if (password.length < 6) {
-    showError("Password must be at least 6 characters.");
+  const passwordRegex =
+    /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@#$!%*?&])[A-Za-z\d@#$!%*?&]{8,}$/;
+
+  if (!passwordRegex.test(password)) {
+    showError(
+      "Password must be at least 8 characters and include uppercase, lowercase, number, and special character.",
+    );
     return;
   }
 
@@ -179,6 +176,5 @@ registerForm.addEventListener("submit", async function (event) {
 
 const urlParameters = new URLSearchParams(window.location.search);
 
-if (urlParameters.get("tab") === "register") {
-  showTab("register");
-}
+if (urlParameters.get("tab") === "register") showTab("register");
+else showTab("login");

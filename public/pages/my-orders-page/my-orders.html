@@ -39,12 +39,6 @@
           <h1 class="text-4xl font-bold">My Orders</h1>
           <p class="mt-1 text-slate-600">Everything you've purchased.</p>
         </div>
-        <a
-          href="../my-store-page/my-store.html"
-          class="rounded-full border border-slate-300 bg-white px-4 py-2 text-xs font-semibold hover:bg-slate-50"
-        >
-          My Store
-        </a>
       </div>
       <div
         id="message"
@@ -57,7 +51,6 @@
           style="display: none"
           class="mt-4 inline-block rounded-full bg-teal-900 px-5 py-2 text-sm font-semibold text-white hover:bg-teal-950"
         >
-          Login
         </a>
       </div>
 
@@ -79,14 +72,6 @@
         </section>
 
         <div id="table-area">
-          <div class="relative mt-8 w-full max-w-sm">
-            <input
-              id="order-search"
-              type="search"
-              placeholder="Search by order ID or product..."
-              class="w-full rounded-full border border-slate-300 bg-white py-2.5 px-4 text-sm outline-none focus:border-teal-700 focus:ring-2 focus:ring-teal-100"
-            />
-          </div>
           <div
             class="mt-4 overflow-x-auto rounded-2xl border border-slate-300 bg-white"
           >
@@ -98,7 +83,7 @@
                   <th class="px-5 py-3 text-right">Quantity</th>
                   <th class="px-5 py-3 text-right">Unit price</th>
                   <th class="px-5 py-3 text-right">Total amount</th>
-                  <th class="px-5 py-3 text-right">Action</th>
+                  <th class="px-5 py-3 text-right">Date</th>
                 </tr>
               </thead>
               <tbody id="orders-body" class="divide-y divide-slate-200"></tbody>

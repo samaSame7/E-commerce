@@ -16,49 +16,27 @@ let products = [];
 let users = [];
 let orders = [];
 
-function escapeHTML(text) {
-  return String(text ?? "")
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;")
-    .replaceAll("'", "&#39;");
-}
-
 function formatPrice(price) {
-  return "$" + Number(price || 0).toFixed(2);
-}
-
-function formatOrderCode(id) {
-  return "#AT-" + String(id).padStart(4, "0");
+  return "$" + price.toFixed(2);
 }
 
 function getProductStatus(product) {
-  if (product.isApproved === true || product.status === "approved")
-    return "approved";
-
+  if (product.status === "approved") return "approved";
   if (product.status === "rejected") return "rejected";
-
   return "pending";
 }
 
 function productBadge(status) {
-  if (status === "approved") {
+  if (status === "approved")
     return '<span class="rounded-full bg-green-100 px-2.5 py-0.5 text-xs font-medium text-green-800">Approved</span>';
-  }
-
-  if (status === "rejected") {
+  if (status === "rejected")
     return '<span class="rounded-full bg-red-100 px-2.5 py-0.5 text-xs font-medium text-red-800">Rejected</span>';
-  }
-
   return '<span class="rounded-full bg-orange-100 px-2.5 py-0.5 text-xs font-medium text-orange-800">Pending</span>';
 }
 
 function userBadge(isActive) {
-  if (isActive === false) {
+  if (isActive === false)
     return '<span class="rounded-full bg-red-100 px-2.5 py-0.5 text-xs font-medium text-red-800">Banned</span>';
-  }
-
   return '<span class="rounded-full bg-green-100 px-2.5 py-0.5 text-xs font-medium text-green-800">Active</span>';
 }
 
@@ -72,26 +50,16 @@ function productActions(status) {
   const deleteButton =
     '<button type="button" data-action="delete" class="rounded-full bg-red-700 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-red-800">Delete</button>';
 
-  if (status === "pending") {
-    return approveButton + rejectButton + deleteButton;
-  }
-
-  if (status === "approved") {
-    return rejectButton + deleteButton;
-  }
-
+  if (status === "pending") return approveButton + rejectButton + deleteButton;
+  if (status === "approved") return rejectButton + deleteButton;
   return approveButton + deleteButton;
 }
 
 function userActions(user) {
-  if (user.role === "admin") {
+  if (user.role === "admin")
     return '<span class="text-xs text-slate-400">Protected</span>';
-  }
-
-  if (user.isActive === false) {
+  if (user.isActive === false)
     return '<button type="button" data-action="unban" class="rounded-full border border-slate-300 bg-white px-4 py-1.5 text-xs font-semibold hover:bg-slate-50">Unban</button>';
-  }
-
   return '<button type="button" data-action="ban" class="rounded-full bg-red-700 px-4 py-1.5 text-xs font-semibold text-white hover:bg-red-800">Ban</button>';
 }
 
@@ -120,56 +88,36 @@ function displayProducts() {
       '<tr><td colspan="7" class="px-5 py-8 text-center text-slate-600">No products found.</td></tr>';
     return;
   }
-
   productsBody.innerHTML = products
     .map(function (product) {
       const status = getProductStatus(product);
-
-      let productImage = "";
-
-      if (product.image) {
-        productImage =
-          '<img src="' +
-          escapeHTML(product.image) +
-          '" alt="' +
-          escapeHTML(product.title) +
-          '" class="h-full w-full object-cover" />';
-      }
-
       return `
-      <tr data-id="${escapeHTML(product.id)}">
+      <tr data-id="${product.id}">
         <td class="px-5 py-4 font-mono text-xs text-slate-600">
-          PRD-${escapeHTML(String(product.id).padStart(3, "0"))}
+          ${String(product.id).padStart(3, "0")}
         </td>
-
         <td class="px-5 py-4">
           <div class="flex items-center gap-3">
             <div class="h-11 w-11 shrink-0 overflow-hidden rounded-lg border border-slate-300 bg-slate-50">
-              ${productImage}
+              <img src="${product.image}"alt="${product.title}"class="h-full w-full object-cover"/>
             </div>
-
             <span class="font-semibold">
-              ${escapeHTML(product.title)}
+              ${product.title}
             </span>
           </div>
         </td>
-
         <td class="px-5 py-4 text-slate-600">
-          ${escapeHTML(product.sellerName || "Seller #" + product.sellerId)}
+          ${product.sellerName}
         </td>
-
         <td class="px-5 py-4 text-right font-semibold text-teal-900">
           ${formatPrice(product.price)}
         </td>
-
         <td class="px-5 py-4 text-right">
-          ${escapeHTML(product.stock)}
+          ${product.stock}
         </td>
-
         <td class="px-5 py-4">
           ${productBadge(status)}
         </td>
-
         <td class="px-5 py-4">
           <div class="flex justify-end gap-2">
             ${productActions(status)}
@@ -182,32 +130,27 @@ function displayProducts() {
 }
 
 function displayUsers() {
-  const userList = users.filter(function (user) {
-    return user.role === "admin" || user.role === "user";
-  });
-
-  if (userList.length === 0) {
+  if (users.length === 0) {
     usersBody.innerHTML =
       '<tr><td colspan="6" class="px-5 py-8 text-center text-slate-600">No users found.</td></tr>';
     return;
   }
 
-  usersBody.innerHTML = userList
+  usersBody.innerHTML = users
     .map(function (user) {
-      const role = user.role === "admin" ? "Admin" : "User";
       return `
-      <tr data-id="${escapeHTML(user.id)}">
+      <tr data-id="${user.id}">
         <td class="px-5 py-4 font-mono text-xs text-slate-600">
-          USR-${escapeHTML(String(user.id).padStart(3, "0"))}
+          ${String(user.id).padStart(3, "0")}
         </td>
         <td class="px-5 py-4 font-semibold">
-          ${escapeHTML(user.name)}
+          ${user.name}
         </td>
         <td class="px-5 py-4 text-slate-600">
-          ${escapeHTML(user.email)}
+          ${user.email}
         </td>
         <td class="px-5 py-4 text-slate-600">
-          ${role}
+          ${user.role}
         </td>
         <td class="px-5 py-4">
           ${userBadge(user.isActive)}
@@ -227,45 +170,42 @@ function displayOrders() {
       '<tr><td colspan="5" class="px-5 py-8 text-center text-slate-600">No orders found.</td></tr>';
     return;
   }
-
   ordersBody.innerHTML = orders
     .map(function (order) {
       const product = products.find(function (item) {
         return String(item.id) === String(order.productId);
       });
-      let productImage = "";
-      if (product && product.image) {
-        productImage =
-          '<img src="' +
-          escapeHTML(product.image) +
-          '" alt="" class="h-full w-full object-cover" />';
-      }
+      const productImage = `<img
+             src="${product.image}"
+             alt="${order.productTitle}"
+             class="h-full w-full object-cover"
+           />`;
       return `
-      <tr>
-        <td class="px-5 py-4 font-mono text-xs text-slate-600">
-          ${formatOrderCode(order.id)}
-        </td>
-        <td class="px-5 py-4">
-          <div class="flex items-center gap-3">
-            <div class="h-11 w-11 shrink-0 overflow-hidden rounded-lg border border-slate-300 bg-slate-50">
-              ${productImage}
+        <tr>
+          <td class="px-5 py-4 font-mono text-xs text-slate-600">
+            ${String(order.id).padStart(4, "0")}
+          </td>
+          <td class="px-5 py-4">
+            <div class="flex items-center gap-3">
+              <div class="h-11 w-11 shrink-0 overflow-hidden rounded-lg border border-slate-300 bg-slate-50">
+                ${productImage}
+              </div>
+              <span class="font-semibold">
+                ${order.productTitle}
+              </span>
             </div>
-            <span class="font-semibold">
-              ${escapeHTML(order.productTitle || "Product #" + order.productId)}
-            </span>
-          </div>
-        </td>
-        <td class="px-5 py-4 text-slate-600">
-          ${escapeHTML(order.buyerName || "User #" + order.userId)}
-        </td>
-        <td class="px-5 py-4 text-right">
-          ${escapeHTML(order.quantity)}
-        </td>
-        <td class="px-5 py-4 text-right font-semibold text-teal-900">
-          ${formatPrice(order.totalAmount)}
-        </td>
-      </tr>
-    `;
+          </td>
+          <td class="px-5 py-4 text-slate-600">
+            ${order.buyerName}
+          </td>
+          <td class="px-5 py-4 text-right">
+            ${order.quantity}
+          </td>
+          <td class="px-5 py-4 text-right font-semibold text-teal-900">
+            ${formatPrice(order.totalAmount)}
+          </td>
+        </tr>
+      `;
     })
     .join("");
 }
@@ -278,9 +218,7 @@ function showDashboard() {
 }
 
 function loadDashboardData() {
-  if (!token || !currentUser || currentUser.role !== "admin") {
-    return;
-  }
+  if (currentUser.role !== "admin") return;
 
   fetch(API_URL + "/products", {
     headers: {
@@ -288,10 +226,6 @@ function loadDashboardData() {
     },
   })
     .then(function (response) {
-      if (!response.ok) {
-        throw new Error("Could not load products.");
-      }
-
       return response.json();
     })
     .then(function (data) {
@@ -304,15 +238,11 @@ function loadDashboardData() {
       });
     })
     .then(function (response) {
-      if (!response.ok) {
-        throw new Error("Could not load users.");
-      }
-
+      if (!response.ok) throw new Error("Could not load users.");
       return response.json();
     })
     .then(function (data) {
       users = data;
-
       return fetch(API_URL + "/orders", {
         headers: {
           Authorization: "Bearer " + token,
@@ -320,39 +250,23 @@ function loadDashboardData() {
       });
     })
     .then(function (response) {
-      if (!response.ok) {
-        throw new Error("Could not load orders.");
-      }
-
+      if (!response.ok) throw new Error("Could not load orders.");
       return response.json();
     })
     .then(function (data) {
       orders = data;
-
       showDashboard();
     })
-    .catch(function (error) {
-      console.log(error);
+    .catch(function () {
       alert("Could not load dashboard data.");
     });
 }
 
 productsBody.addEventListener("click", function (event) {
-  const button = event.target.closest("button[data-action]");
-
-  if (!button) return;
-
+  const button = event.target;
   const row = button.closest("tr");
   const id = row.dataset.id;
   const action = button.dataset.action;
-
-  if (action === "delete") {
-    const name = row.cells[1].textContent.trim();
-
-    if (!confirm('Delete "' + name + '"? This cannot be undone.')) {
-      return;
-    }
-  }
 
   let request;
 
@@ -383,30 +297,19 @@ productsBody.addEventListener("click", function (event) {
 
   request
     .then(function (response) {
-      if (!response.ok) {
-        throw new Error("Could not update product.");
-      }
-
+      if (!response.ok) throw new Error("Could not update product.");
       loadDashboardData();
     })
-    .catch(function (error) {
-      console.log(error);
+    .catch(function () {
       alert("Could not update product. Please try again.");
     });
 });
 
 usersBody.addEventListener("click", function (event) {
-  const button = event.target.closest("button[data-action]");
-
-  if (!button) return;
-
+  const button = event.target;
   const row = button.closest("tr");
   const id = row.dataset.id;
-  const name = row.cells[1].textContent.trim();
   const action = button.dataset.action;
-
-  if (action !== "ban" && action !== "unban") return;
-
   const isActive = action === "unban";
 
   fetch(API_URL + "/users/" + id, {
@@ -420,29 +323,12 @@ usersBody.addEventListener("click", function (event) {
     }),
   })
     .then(function (response) {
-      if (!response.ok) {
-        throw new Error("Could not update user status.");
-      }
-
+      if (!response.ok) throw new Error("Could not update user status.");
       loadDashboardData();
     })
-    .catch(function (error) {
-      console.log(error);
+    .catch(function () {
       alert("Could not update user status. Please try again.");
     });
-});
-
-document.querySelectorAll('input[type="search"]').forEach(function (input) {
-  input.addEventListener("input", function () {
-    const searchText = input.value.toLowerCase().trim();
-    const section = input.closest("section");
-
-    if (!section) return;
-
-    section.querySelectorAll("tbody tr").forEach(function (row) {
-      row.hidden = !row.textContent.toLowerCase().includes(searchText);
-    });
-  });
 });
 
 loadDashboardData();

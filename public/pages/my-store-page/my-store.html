@@ -4,6 +4,10 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>My Store | Aperture &amp; Tone</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
     <link href="../../../src/output.css" rel="stylesheet" />
   </head>
 
@@ -11,7 +15,6 @@
     data-access="user"
     class="flex min-h-screen flex-col bg-slate-50 text-slate-900"
   >
-    <!-- NAVBAR -->
     <header class="border-b border-slate-300 bg-white">
       <div
         class="mx-auto flex max-w-7xl flex-wrap items-center gap-3 px-6 py-3"
@@ -28,26 +31,11 @@
           Aperture &amp; Tone
         </a>
 
-        <div
-          class="relative order-last w-full md:order-none md:mx-4 md:w-auto md:flex-1"
-        >
-          <i
-            class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500"
-          ></i>
-          <input
-            type="search"
-            placeholder="Search approved products..."
-            class="w-full rounded-full border border-slate-300 bg-slate-100 py-2.5 pl-10 pr-4 text-sm outline-none focus:border-teal-700"
-          />
-        </div>
-
         <nav id="nav" class="ml-auto flex items-center gap-2"></nav>
       </div>
     </header>
 
-    <!-- MAIN -->
     <main class="mx-auto w-full max-w-7xl flex-1 px-6 py-10">
-      <!-- TITLE -->
       <div>
         <h1 class="text-4xl font-bold">My Store</h1>
 
@@ -57,35 +45,33 @@
       </div>
 
       <div class="mt-8 grid items-start gap-6 lg:grid-cols-[380px_1fr]">
-        <!-- LEFT: LIST NEW PRODUCT -->
         <section class="rounded-2xl border border-slate-300 bg-white p-6">
-          <h2 class="text-xl font-semibold">List New Product</h2>
-
+          <h2 id="form-title" class="text-xl font-semibold">
+            List New Product
+          </h2>
           <form class="mt-5 space-y-4">
             <div>
               <label for="title" class="mb-1 block text-xs font-semibold">
-                Product title
+                Product title*
               </label>
-
               <input
                 id="title"
                 type="text"
                 required
-                placeholder="e.g. Hasselblad 500C/M Body"
+                placeholder="Enter the title of the product"
                 class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm outline-none focus:border-teal-700 focus:ring-2 focus:ring-teal-100"
               />
             </div>
 
             <div>
               <label for="description" class="mb-1 block text-xs font-semibold">
-                Description
+                Description*
               </label>
-
               <textarea
                 id="description"
                 rows="3"
                 required
-                placeholder="Condition, service history, and included accessories..."
+                placeholder="Enter product's description"
                 class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm outline-none focus:border-teal-700 focus:ring-2 focus:ring-teal-100"
               ></textarea>
             </div>
@@ -94,7 +80,6 @@
               <label for="category" class="mb-1 block text-xs font-semibold">
                 Category
               </label>
-
               <select
                 id="category"
                 class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm outline-none focus:border-teal-700 focus:ring-2 focus:ring-teal-100"
@@ -109,16 +94,15 @@
             <div class="grid grid-cols-2 gap-3">
               <div>
                 <label for="price" class="mb-1 block text-xs font-semibold">
-                  Price
+                  Price*
                 </label>
-
                 <input
                   id="price"
                   type="number"
-                  min="0.01"
-                  step="0.01"
+                  min="1.00"
+                  step="1.00"
                   required
-                  placeholder="285.00"
+                  placeholder="100.00"
                   class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm outline-none focus:border-teal-700 focus:ring-2 focus:ring-teal-100"
                 />
               </div>
@@ -140,12 +124,10 @@
               </div>
             </div>
 
-            <!-- PRODUCT IMAGE -->
             <div>
               <span class="mb-1 block text-xs font-semibold">
-                Product image
+                Product image*
               </span>
-
               <label
                 for="image"
                 class="flex cursor-pointer items-center gap-3 rounded-xl border border-dashed border-slate-400 bg-slate-100 p-3 hover:bg-slate-200"
@@ -155,22 +137,20 @@
                 >
                   <i class="fa-regular fa-image h-5 w-5 text-teal-900"></i>
                 </span>
-
                 <span class="text-xs">
                   <span class="block text-sm font-semibold">
                     Upload image
                   </span>
                 </span>
-
                 <input
                   id="image"
                   type="file"
+                  required
                   accept="image/png,image/jpeg"
                   class="sr-only"
                 />
               </label>
 
-              <!-- IMAGE PREVIEW -->
               <div id="image-preview" class="mt-3 hidden">
                 <img
                   id="preview-img"
@@ -178,25 +158,28 @@
                   alt="Product preview"
                   class="h-24 w-24 rounded-xl border border-slate-300 object-cover"
                 />
-
-                <p class="mt-2 text-xs font-medium text-green-700">
-                  Image uploaded successfully
-                </p>
               </div>
             </div>
 
             <button
+              id="submit-btn"
               type="submit"
-              class="w-full rounded-full bg-teal-900 py-3 text-sm font-semibold text-white hover:bg-teal-950"
+              class="w-full rounded-full bg-teal-900 py-3 text-sm font-semibold text-white hover:bg-teal-950 disabled:opacity-60"
             >
-              Publish Listing
+              Publish product
+            </button>
+
+            <button
+              id="cancel-edit-btn"
+              type="button"
+              class="hidden w-full rounded-full border border-slate-300 bg-white py-3 text-sm font-semibold hover:bg-slate-50"
+            >
+              Cancel
             </button>
           </form>
         </section>
 
-        <!-- RIGHT: PRODUCTS AND ORDER INSIGHTS -->
         <div class="flex flex-wrap items-center">
-          <!-- TABS -->
           <input
             type="radio"
             name="store-tab"
@@ -204,14 +187,6 @@
             class="peer/products sr-only"
             checked
           />
-
-          <input
-            type="radio"
-            name="store-tab"
-            id="tab-insights"
-            class="peer/insights sr-only"
-          />
-
           <label
             for="tab-products"
             class="cursor-pointer rounded-l-full border border-slate-300 bg-slate-100 px-5 py-2 text-xs font-semibold text-slate-600 transition hover:text-slate-900 peer-checked/products:bg-teal-900 peer-checked/products:text-white"
@@ -219,6 +194,12 @@
             My Products (0)
           </label>
 
+          <input
+            type="radio"
+            name="store-tab"
+            id="tab-insights"
+            class="peer/insights sr-only"
+          />
           <label
             for="tab-insights"
             class="-ml-px cursor-pointer rounded-r-full border border-slate-300 bg-slate-100 px-5 py-2 text-xs font-semibold text-slate-600 transition hover:text-slate-900 peer-checked/insights:bg-teal-900 peer-checked/insights:text-white"
@@ -226,7 +207,6 @@
             Order Insights
           </label>
 
-          <!-- MY PRODUCTS -->
           <section class="mt-4 hidden w-full peer-checked/products:block">
             <div
               class="overflow-x-auto rounded-2xl border border-slate-300 bg-white"
@@ -245,7 +225,7 @@
                   </tr>
                 </thead>
 
-                <tbody class="divide-y divide-slate-200">
+                <tbody id="my-products-body" class="divide-y divide-slate-200">
                   <tr>
                     <td
                       colspan="6"
@@ -259,7 +239,6 @@
             </div>
           </section>
 
-          <!-- ORDER INSIGHTS -->
           <section class="mt-4 hidden w-full peer-checked/insights:block">
             <div class="flex flex-wrap items-center gap-3">
               <label for="insight-product" class="text-xs font-semibold">
@@ -270,28 +249,28 @@
                 id="insight-product"
                 class="rounded-full border border-slate-300 bg-white px-4 py-2 text-xs font-semibold outline-none focus:border-teal-700"
               >
-                <option value="all">All Products</option>
               </select>
             </div>
 
-            <!-- SALES STATISTICS -->
             <div class="mt-4 grid max-w-md grid-cols-2 gap-4">
               <div class="rounded-2xl border border-slate-300 bg-white p-4">
                 <p class="text-xs font-semibold text-slate-600">Units sold</p>
-
-                <p class="mt-1 text-2xl font-semibold">0</p>
+                <p id="units-sold" class="mt-1 text-2xl font-semibold">0</p>
               </div>
 
               <div class="rounded-2xl border border-slate-300 bg-white p-4">
                 <p class="text-xs font-semibold text-slate-600">
                   Total revenue
                 </p>
-
-                <p class="mt-1 text-2xl font-semibold text-teal-900">$0.00</p>
+                <p
+                  id="total-revenue"
+                  class="mt-1 text-2xl font-semibold text-teal-900"
+                >
+                  $0.00
+                </p>
               </div>
             </div>
 
-            <!-- ORDERS TABLE -->
             <div
               class="mt-4 overflow-x-auto rounded-2xl border border-slate-300 bg-white"
             >
@@ -308,7 +287,7 @@
                   </tr>
                 </thead>
 
-                <tbody class="divide-y divide-slate-200">
+                <tbody id="insights-body" class="divide-y divide-slate-200">
                   <tr>
                     <td
                       colspan="5"
@@ -325,14 +304,12 @@
       </div>
     </main>
 
-    <!-- FOOTER -->
     <footer
       class="border-t border-slate-300 bg-white py-6 text-center text-xs text-slate-600"
     >
       Aperture &amp; Tone &middot; Curated Analog &amp; Studio Marketplace
     </footer>
 
-    <!-- SCRIPTS -->
     <script src="../../auth.js"></script>
     <script src="my-store.js"></script>
   </body>

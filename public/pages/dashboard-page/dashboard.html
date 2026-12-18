@@ -71,52 +71,37 @@
           class="peer/products sr-only"
           checked
         />
-        <input
-          type="radio"
-          name="admin-tab"
-          id="tab-users"
-          class="peer/users sr-only"
-        />
-        <input
-          type="radio"
-          name="admin-tab"
-          id="tab-orders"
-          class="peer/orders sr-only"
-        />
-
         <label
           for="tab-products"
           class="cursor-pointer rounded-l-full border border-slate-300 bg-slate-100 px-5 py-2 text-xs font-semibold text-slate-600 transition hover:text-slate-900 peer-checked/products:bg-teal-900 peer-checked/products:text-white"
         >
           Product Moderation
         </label>
+        <input
+          type="radio"
+          name="admin-tab"
+          id="tab-users"
+          class="peer/users sr-only"
+        />
         <label
           for="tab-users"
           class="-ml-px cursor-pointer border border-slate-300 bg-slate-100 px-5 py-2 text-xs font-semibold text-slate-600 transition hover:text-slate-900 peer-checked/users:bg-teal-900 peer-checked/users:text-white"
         >
           User Management
         </label>
+        <input
+          type="radio"
+          name="admin-tab"
+          id="tab-orders"
+          class="peer/orders sr-only"
+        />
         <label
           for="tab-orders"
           class="-ml-px cursor-pointer rounded-r-full border border-slate-300 bg-slate-100 px-5 py-2 text-xs font-semibold text-slate-600 transition hover:text-slate-900 peer-checked/orders:bg-teal-900 peer-checked/orders:text-white"
         >
           Orders Overview
         </label>
-
         <section class="mt-4 hidden w-full peer-checked/products:block">
-          <div class="flex justify-end">
-            <div class="relative w-full max-w-sm">
-              <i
-                class="fa-brands fa-sistrix absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500"
-              ></i>
-              <input
-                type="search"
-                placeholder="Search products, ID, or seller..."
-                class="w-full rounded-full border border-slate-300 bg-white py-2.5 pl-10 pr-4 text-sm outline-none focus:border-teal-700 focus:ring-2 focus:ring-teal-100"
-              />
-            </div>
-          </div>
-
           <div
             class="mt-4 overflow-x-auto rounded-2xl border border-slate-300 bg-white"
           >
@@ -144,21 +129,7 @@
           </div>
         </section>
 
-        <!-- ============ USER MANAGEMENT ============ -->
         <section class="mt-4 hidden w-full peer-checked/users:block">
-          <div class="flex justify-end">
-            <div class="relative w-full max-w-sm">
-              <i
-                class="fa-brands fa-sistrix absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500"
-              ></i>
-              <input
-                type="search"
-                placeholder="Search users, ID, or email..."
-                class="w-full rounded-full border border-slate-300 bg-white py-2.5 pl-10 pr-4 text-sm outline-none focus:border-teal-700 focus:ring-2 focus:ring-teal-100"
-              />
-            </div>
-          </div>
-
           <div
             class="mt-4 overflow-x-auto rounded-2xl border border-slate-300 bg-white"
           >
@@ -185,21 +156,7 @@
           </div>
         </section>
 
-        <!-- ============ ORDERS OVERVIEW ============ -->
         <section class="mt-4 hidden w-full peer-checked/orders:block">
-          <div class="flex justify-end">
-            <div class="relative w-full max-w-sm">
-              <i
-                class="fa-brands fa-sistrix absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500"
-              ></i>
-              <input
-                type="search"
-                placeholder="Search order ID, product, or buyer..."
-                class="w-full rounded-full border border-slate-300 bg-white py-2.5 pl-10 pr-4 text-sm outline-none focus:border-teal-700 focus:ring-2 focus:ring-teal-100"
-              />
-            </div>
-          </div>
-
           <div
             class="mt-4 overflow-x-auto rounded-2xl border border-slate-300 bg-white"
           >
